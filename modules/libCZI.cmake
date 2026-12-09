@@ -8,7 +8,7 @@ set(LIBCZI_BUILD_UNITTESTS OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
   libCZI
   GIT_REPOSITORY https://github.com/ZEISS/libczi
-  GIT_TAG       cf8fcaf43001551345bbbc22bb92c0a67e956aba  # version 0.71.0
+  GIT_TAG       820597d1b7db5f60b5eb051f44e750057830b91b  # version 0.73.3
 )
 
 # Fetch the content and make it available

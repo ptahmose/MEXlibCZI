@@ -366,3 +366,7 @@ out/
 build/
 /OctaveMex/libmexlibczi.dll
 /OctaveMex/octavelibczi.mex
+/__cmake_systeminformation/
+/tests/MATLAB/*.czi
+/tests/MATLAB/Thumbs.db
+/tests/MATLAB/*.asv
