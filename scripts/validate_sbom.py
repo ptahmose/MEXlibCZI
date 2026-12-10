@@ -38,7 +38,9 @@ def validate(path):
     refs = [bom["metadata"]["component"]["bom-ref"]] + [c["bom-ref"] for c in components]
     if len(refs) != len(set(refs)):
         raise ValueError("Duplicate SBOM identities")
-    if not {"libczi", "rapidjson", "eigen", "zstd", "jxrlib", "pugixml", "md5-derived", "xxhash", "host", "source-archive"} <= set(refs):
+    required = {"libczi", "rapidjson", "eigen", "zstd", "libjpeg-turbo", "libspng", "zlib",
+                "jxrlib", "pugixml", "md5-derived", "xxhash", "host", "source-archive"}
+    if not required <= set(refs):
         raise ValueError("Missing reviewed components")
     for dependency in bom["dependencies"]:
         if dependency["ref"] not in refs or not set(dependency.get("dependsOn", [])) <= set(refs):

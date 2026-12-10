@@ -162,6 +162,9 @@ def copy_notices(manifest, sources, output):
     if "Copyright (c) Yann Collet - Meta Platforms, Inc" not in notice:
         raise ValueError("xxHash copyright evidence changed; review it")
     sections.append(("xxHash: embedded source notice (BSD alternative selected)", notice))
+    jpeg = next(item for item in manifest["sources"] if item["id"] == "libjpeg-turbo")
+    for path in jpeg["notices"]:
+        sections.append(("libjpeg-turbo: " + path, read("libjpeg-turbo", path)))
     for path in sorted(sources["eigen"].glob("COPYING.*")):
         sections.append(("Eigen: " + path.name, path.read_text(encoding="utf-8-sig")))
     if not list(sources["eigen"].glob("COPYING.*")):
@@ -334,7 +337,9 @@ def package(args):
                            property_("host", args.host), property_("inventory-coverage", info["inventoryCoverage"])]}
     components = [component(item) for item in info["sources"] + info["embedded"]]
     dependencies = [{"ref": root_ref, "dependsOn": ["libczi", "rapidjson", "host"]},
-                    {"ref": "libczi", "dependsOn": ["jxrlib", "pugixml", "md5-derived", "eigen", "zstd"]},
+                    {"ref": "libczi", "dependsOn": ["jxrlib", "pugixml", "md5-derived", "eigen", "zstd", "libjpeg-turbo"]},
+                    {"ref": "libjpeg-turbo", "dependsOn": ["libspng", "zlib"]},
+                    {"ref": "libspng", "dependsOn": ["zlib"]},
                     {"ref": "zstd", "dependsOn": ["xxhash"]}]
     host = {"type": "application", "bom-ref": "host", "name": "MATLAB" if args.host == "matlab" else "GNU Octave",
             "version": info["hostVersions"][args.host],

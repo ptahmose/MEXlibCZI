@@ -32,7 +32,7 @@ it publishes ten ZIPs, ten SBOM sidecars, five source archives and SHA256SUMS.
 Source archives and packages are also available as CI artifacts before release.
 Checksums and build/run metadata are not cryptographic provenance attestations.
 
-To inspect generated materials locally after a normal build, with all four
+To inspect generated materials locally after a normal build, with all five
 reviewed dependency checkouts present:
 
 ```text

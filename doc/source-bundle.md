@@ -2,7 +2,7 @@
 
 The matching binary package's README.txt identifies this archive and its SHA-256.
 `project/` contains the tracked project at the release commit; `deps/` contains
-the pinned libCZI, Eigen, Zstandard and RapidJSON sources used for that build.
+the pinned libCZI, Eigen, Zstandard, RapidJSON and libjpeg-turbo sources used for that build.
 RapidJSON is intentionally limited to its header directory and license text.
 Zstandard includes its library sources, CMake build files and license/readme
 files; unused CLI and test trees are excluded.
@@ -17,7 +17,8 @@ From this directory, run:
 python rebuild.py --test
 ```
 
-This installs the bundled header-only Eigen into a local rebuild directory,
+This installs the bundled header-only Eigen and a static build of the bundled
+libjpeg-turbo into a local rebuild directory,
 configures MEXlibCZI with local dependency paths and FetchContent disconnected,
 builds the shared core/Octave companion and runs native tests. No MATLAB is
 needed. No dependency is downloaded. The build is not bit-for-bit reproducible
